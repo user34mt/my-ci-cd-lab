@@ -1,0 +1,24 @@
+name: Test Python App
+
+on:
+  push:
+    branches: ["dev","main"]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: echo           python -m pip install --upgrade pip && echo           pip install -r requirements.txt
+
+      - name: Run tests
+        run: python -m pytest tests/
